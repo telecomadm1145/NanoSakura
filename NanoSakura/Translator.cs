@@ -57,7 +57,7 @@ public class NanoSakuraTranslator : IDisposable
         string text, int maxNewTokens = 128,
         bool greedy = true, float temperature = 1.0f)
     {
-        var inputTokens = _tokenizer.Encode(text);
+        var inputTokens = _tokenizer.Encode(text + "<eos>");
         int seqLen = inputTokens.Count;
 
         long[] inputIds = inputTokens.Select(x => (long)x).ToArray();
